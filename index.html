@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ansur Mobile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: none;
+            text-size-adjust: none;
+        }
+
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent: #7e6df6;
+            --accent-hover: #9284f7;
+            --border: #222222;
+            --danger: #ff6b6b;
+            --success: #4cc38a;
+            --warning: #f0b849;
+            --info: #6bb5ff;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.5;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--bg-secondary);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            height: 60px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #a992ff);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .app-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #a992ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .btn:hover, .btn:active {
+            background-color: var(--accent);
+        }
+
+        .btn-icon {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 85%;
+            height: 100%;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 200;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .sidebar-toggle:hover, .sidebar-toggle:active {
+            color: var(--text-primary);
+            background-color: var(--bg-tertiary);
+        }
+
+        .search-container {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sidebar-section {
+            margin-bottom: 20px;
+        }
+
+        .sidebar-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 5px;
+        }
+
+        .sidebar-item {
+            padding: 12px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+            transition: var(--transition);
+        }
+
+        .sidebar-item:hover, .sidebar-item:active {
+            background-color: var(--bg-tertiary);
+        }
+
+        .sidebar-item.active {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .sidebar-item-icon {
+            width: 18px;
+            height: 18px;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Editor Styles */
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .editor-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-secondary);
+        }
+
+        .note-title {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .note-title:focus {
+            outline: none;
+            background-color: var(--bg-tertiary);
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .editor-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .markdown-editor, .markdown-preview {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            font-size: 1rem;
+            line-height: 1.6;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .markdown-editor {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: none;
+            resize: none;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .markdown-editor:focus {
+            outline: none;
+        }
+
+        .markdown-preview {
+            background-color: var(--bg-primary);
+        }
+
+        .markdown-preview h1,
+        .markdown-preview h2,
+        .markdown-preview h3,
+        .markdown-preview h4,
+        .markdown-preview h5,
+        .markdown-preview h6 {
+            margin-top: 1.2em;
+            margin-bottom: 0.6em;
+            font-weight: 600;
+        }
+
+        .markdown-preview h1 {
+            font-size: 1.8em;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.3em;
+        }
+
+        .markdown-preview h2 {
+            font-size: 1.5em;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.3em;
+        }
+
+        .markdown-preview p {
+            margin-bottom: 1em;
+        }
+
+        .markdown-preview ul, 
+        .markdown-preview ol {
+            margin-bottom: 1em;
+            padding-left: 1.5em;
+        }
+
+        .markdown-preview blockquote {
+            border-left: 4px solid var(--accent);
+            padding-left: 1em;
+            margin-left: 0;
+            margin-bottom: 1em;
+            color: var(--text-secondary);
+        }
+
+        .markdown-preview code {
+            background-color: var(--bg-tertiary);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+
+        .markdown-preview pre {
+            background-color: var(--bg-tertiary);
+            padding: 1em;
+            border-radius: 6px;
+            overflow: auto;
+            margin-bottom: 1em;
+        }
+
+        .markdown-preview pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .markdown-preview a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .markdown-preview a:hover {
+            text-decoration: underline;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            padding: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 25%;
+        }
+
+        .nav-btn.active {
+            color: var(--accent);
+        }
+
+        .nav-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .view-toggle {
+            display: flex;
+            background-color: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 4px;
+            margin: 0 10px;
+        }
+
+        .view-toggle-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .view-toggle-btn.active {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Scrollbar Styles */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Overlay for sidebar */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="brand">
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">A</div>
+            <h1 class="app-name">Ansur</h1>
+        </div>
+        <div class="header-actions">
+            <button class="btn" id="new-note-btn">
+                <i class="fas fa-plus btn-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Overlay for sidebar -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Notes</h2>
+                <button class="sidebar-toggle" id="close-sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-container">
+                <input type="text" class="search-input" id="search-input" placeholder="Search notes...">
+            </div>
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <span>Favorites</span>
+                    </div>
+                    <div id="favorites-list">
+                        <!-- Favorites will be populated here -->
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <span>All Notes</span>
+                    </div>
+                    <div id="notes-list">
+                        <!-- Notes will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Editor Container -->
+        <div class="editor-container">
+            <div class="editor-header">
+                <input type="text" class="note-title" id="note-title" placeholder="Note Title">
+                <div class="editor-actions">
+                    <div class="view-toggle">
+                        <button class="view-toggle-btn active" id="edit-btn">Edit</button>
+                        <button class="view-toggle-btn" id="preview-btn">Preview</button>
+                    </div>
+                    <button class="btn" id="star-note-btn">
+                        <i class="far fa-star btn-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor View -->
+            <div class="editor-content" id="editor-view">
+                <textarea class="markdown-editor" id="markdown-editor" placeholder="Start writing your note in Markdown..."></textarea>
+                <div class="markdown-preview hidden" id="markdown-preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" id="nav-notes">
+            <i class="fas fa-sticky-note"></i>
+            <span>Notes</span>
+        </button>
+        <button class="nav-btn" id="nav-graph">
+            <i class="fas fa-project-diagram"></i>
+            <span>Graph</span>
+        </button>
+        <button class="nav-btn" id="nav-daily">
+            <i class="fas fa-calendar-day"></i>
+            <span>Daily</span>
+        </button>
+        <button class="nav-btn" id="nav-settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // App State
+        const state = {
+            notes: [],
+            currentNoteId: null,
+            viewMode: 'edit', // 'edit' or 'preview'
+            activeNav: 'notes' // 'notes', 'graph', 'daily', 'settings'
+        };
+
+        // DOM Elements
+        const elements = {
+            sidebar: document.getElementById('sidebar'),
+            sidebarToggle: document.getElementById('sidebar-toggle'),
+            closeSidebar: document.getElementById('close-sidebar'),
+            overlay: document.getElementById('overlay'),
+            searchInput: document.getElementById('search-input'),
+            notesList: document.getElementById('notes-list'),
+            favoritesList: document.getElementById('favorites-list'),
+            noteTitle: document.getElementById('note-title'),
+            markdownEditor: document.getElementById('markdown-editor'),
+            markdownPreview: document.getElementById('markdown-preview'),
+            editorView: document.getElementById('editor-view'),
+            editBtn: document.getElementById('edit-btn'),
+            previewBtn: document.getElementById('preview-btn'),
+            starNoteBtn: document.getElementById('star-note-btn'),
+            newNoteBtn: document.getElementById('new-note-btn'),
+            toast: document.getElementById('toast'),
+            navNotes: document.getElementById('nav-notes'),
+            navGraph: document.getElementById('nav-graph'),
+            navDaily: document.getElementById('nav-daily'),
+            navSettings: document.getElementById('nav-settings')
+        };
+
+        // Initialize the app
+        function init() {
+            loadNotes();
+            setupEventListeners();
+            renderNotesList();
+            createDefaultNote();
+            setupNavButtons();
+        }
+
+        // Load notes from localStorage
+        function loadNotes() {
+            const savedNotes = localStorage.getItem('ansur_mobile_notes');
+            if (savedNotes) {
+                state.notes = JSON.parse(savedNotes);
+            }
+        }
+
+        // Save notes to localStorage
+        function saveNotes() {
+            localStorage.setItem('ansur_mobile_notes', JSON.stringify(state.notes));
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Sidebar toggle
+            elements.sidebarToggle.addEventListener('click', () => {
+                elements.sidebar.classList.add('open');
+                elements.overlay.classList.add('show');
+            });
+
+            elements.closeSidebar.addEventListener('click', closeSidebar);
+            elements.overlay.addEventListener('click', closeSidebar);
+
+            // Search functionality
+            elements.searchInput.addEventListener('input', (e) => {
+                renderNotesList(e.target.value);
+            });
+
+            // Note title change
+            elements.noteTitle.addEventListener('blur', (e) => {
+                if (state.currentNoteId) {
+                    updateNoteTitle(state.currentNoteId, e.target.value);
+                }
+            });
+
+            // Note content change
+            elements.markdownEditor.addEventListener('input', (e) => {
+                if (state.currentNoteId) {
+                    updateNoteContent(state.currentNoteId, e.target.value);
+                    renderPreview();
+                }
+            });
+
+            // View mode toggles
+            elements.editBtn.addEventListener('click', () => {
+                setViewMode('edit');
+            });
+
+            elements.previewBtn.addEventListener('click', () => {
+                setViewMode('preview');
+            });
+
+            // Star note
+            elements.starNoteBtn.addEventListener('click', () => {
+                if (state.currentNoteId) {
+                    toggleNoteStar(state.currentNoteId);
+                }
+            });
+
+            // New note
+            elements.newNoteBtn.addEventListener('click', createNewNote);
+
+            // Navigation buttons
+            elements.navDaily.addEventListener('click', createDailyNote);
+        }
+
+        // Close sidebar
+        function closeSidebar() {
+            elements.sidebar.classList.remove('open');
+            elements.overlay.classList.remove('show');
+        }
+
+        // Set up navigation buttons
+        function setupNavButtons() {
+            const navButtons = [elements.navNotes, elements.navGraph, elements.navDaily, elements.navSettings];
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Set active nav
+                    state.activeNav = button.id.replace('nav-', '');
+                    
+                    // Handle navigation
+                    handleNavigation(state.activeNav);
+                });
+            });
+        }
+
+        // Handle navigation
+        function handleNavigation(nav) {
+            switch(nav) {
+                case 'notes':
+                    // Already on notes view
+                    break;
+                case 'graph':
+                    showToast('Graph view will be implemented in future version');
+                    break;
+                case 'daily':
+                    createDailyNote();
+                    break;
+                case 'settings':
+                    showToast('Settings will be implemented in future version');
+                    break;
+            }
+        }
+
+        // Create a default note if none exists
+        function createDefaultNote() {
+            if (state.notes.length === 0) {
+                const welcomeNote = {
+                    id: Date.now().toString(),
+                    title: 'Welcome to Ansur Mobile',
+                    content: `# Welcome to Ansur Mobile!
+                    
+Ansur is a mobile-optimized note-taking app with Markdown support.
+
+## Features:
+- **Markdown editing** with preview toggle
+- **Pure AMOLED black** background for battery savings
+- **Local storage** - your notes are saved in your browser
+- **Mobile-first design** for small screens
+
+## Getting Started:
+1. Create a new note using the + button
+2. Use the sidebar to organize your notes
+3. Star important notes for quick access
+
+## Mobile Tips:
+- Swipe to scroll through your notes
+- Tap the preview button to see your formatted note
+- Use the daily note button to quickly create dated notes
+
+Happy note-taking!`,
+                    starred: false,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                state.notes.push(welcomeNote);
+                saveNotes();
+                openNote(welcomeNote.id);
+            } else {
+                openNote(state.notes[0].id);
+            }
+        }
+
+        // Create a new note
+        function createNewNote() {
+            closeSidebar();
+            
+            const newNote = {
+                id: Date.now().toString(),
+                title: 'Untitled Note',
+                content: '',
+                starred: false,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+            
+            state.notes.push(newNote);
+            saveNotes();
+            openNote(newNote.id);
+            renderNotesList();
+            
+            // Focus on title input after a short delay
+            setTimeout(() => {
+                elements.noteTitle.focus();
+            }, 100);
+            
+            showToast('New note created');
+        }
+
+        // Create a daily note
+        function createDailyNote() {
+            closeSidebar();
+            
+            const today = new Date();
+            const dateString = today.toISOString().split('T')[0];
+            const title = `Daily Note - ${dateString}`;
+            
+            // Check if daily note already exists
+            const existingNote = state.notes.find(note => note.title === title);
+            
+            if (existingNote) {
+                openNote(existingNote.id);
+                showToast('Daily note opened');
+            } else {
+                const newNote = {
+                    id: Date.now().toString(),
+                    title: title,
+                    content: `# ${title}\n\n## Today's Goals\n- [ ] \n- [ ] \n- [ ] \n\n## Notes\n`,
+                    starred: false,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                state.notes.push(newNote);
+                saveNotes();
+                openNote(newNote.id);
+                renderNotesList();
+                showToast('Daily note created');
+            }
+        }
+
+        // Open a note for editing
+        function openNote(noteId) {
+            closeSidebar();
+            
+            const note = state.notes.find(note => note.id === noteId);
+            if (!note) return;
+            
+            state.currentNoteId = noteId;
+            elements.noteTitle.value = note.title;
+            elements.markdownEditor.value = note.content;
+            renderPreview();
+            
+            // Update star button state
+            updateStarButton(note.starred);
+            
+            // Set active note in sidebar
+            const noteItems = document.querySelectorAll('.sidebar-item');
+            noteItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.id === noteId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Ensure we're in editor view
+            setViewMode('edit');
+        }
+
+        // Update note title
+        function updateNoteTitle(noteId, newTitle) {
+            const note = state.notes.find(note => note.id === noteId);
+            if (note && note.title !== newTitle) {
+                note.title = newTitle;
+                note.updatedAt = new Date().toISOString();
+                saveNotes();
+                renderNotesList();
+            }
+        }
+
+        // Update note content
+        function updateNoteContent(noteId, newContent) {
+            const note = state.notes.find(note => note.id === noteId);
+            if (note && note.content !== newContent) {
+                note.content = newContent;
+                note.updatedAt = new Date().toISOString();
+                saveNotes();
+            }
+        }
+
+        // Toggle note star
+        function toggleNoteStar(noteId) {
+            const note = state.notes.find(note => note.id === noteId);
+            if (note) {
+                note.starred = !note.starred;
+                saveNotes();
+                renderNotesList();
+                updateStarButton(note.starred);
+                
+                if (note.starred) {
+                    showToast('Note starred');
+                } else {
+                    showToast('Note unstarred');
+                }
+            }
+        }
+
+        // Update star button appearance
+        function updateStarButton(isStarred) {
+            if (isStarred) {
+                elements.starNoteBtn.innerHTML = '<i class="fas fa-star btn-icon"></i>';
+                elements.starNoteBtn.style.color = 'var(--warning)';
+            } else {
+                elements.starNoteBtn.innerHTML = '<i class="far fa-star btn-icon"></i>';
+                elements.starNoteBtn.style.color = '';
+            }
+        }
+
+        // Set view mode (edit or preview)
+        function setViewMode(mode) {
+            state.viewMode = mode;
+            
+            // Update button states
+            elements.editBtn.classList.toggle('active', mode === 'edit');
+            elements.previewBtn.classList.toggle('active', mode === 'preview');
+            
+            // Show/hide editor/preview
+            if (mode === 'edit') {
+                elements.markdownEditor.classList.remove('hidden');
+                elements.markdownPreview.classList.add('hidden');
+            } else if (mode === 'preview') {
+                elements.markdownEditor.classList.add('hidden');
+                elements.markdownPreview.classList.remove('hidden');
+                renderPreview();
+            }
+        }
+
+        // Render Markdown preview
+        function renderPreview() {
+            const content = elements.markdownEditor.value;
+            // Simple markdown parsing for demonstration
+            let html = content
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
+                .replace(/\*(.*)\*/gim, '<em>$1</em>')
+                .replace(/`(.*)`/gim, '<code>$1</code>')
+                .replace(/^- (.*$)/gim, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/gim, '<ul>$1</ul>')
+                .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2">$1</a>');
+            
+            elements.markdownPreview.innerHTML = html || '<p class="text-secondary">Nothing to preview</p>';
+        }
+
+        // Render notes list in sidebar
+        function renderNotesList(searchTerm = '') {
+            const filteredNotes = searchTerm 
+                ? state.notes.filter(note => 
+                    note.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                    note.content.toLowerCase().includes(searchTerm.toLowerCase()))
+                : state.notes;
+            
+            // Sort notes: starred first, then by updated date
+            const sortedNotes = [...filteredNotes].sort((a, b) => {
+                if (a.starred && !b.starred) return -1;
+                if (!a.starred && b.starred) return 1;
+                return new Date(b.updatedAt) - new Date(a.updatedAt);
+            });
+            
+            // Render favorites
+            const favoriteNotes = sortedNotes.filter(note => note.starred);
+            elements.favoritesList.innerHTML = favoriteNotes.length > 0 
+                ? favoriteNotes.map(note => `
+                    <div class="sidebar-item" data-id="${note.id}">
+                        <i class="fas fa-star sidebar-item-icon"></i>
+                        <span>${note.title}</span>
+                    </div>
+                `).join('')
+                : '<div class="sidebar-item"><span>No starred notes</span></div>';
+            
+            // Render all notes
+            elements.notesList.innerHTML = sortedNotes.map(note => `
+                <div class="sidebar-item" data-id="${note.id}">
+                    <i class="fas fa-sticky-note sidebar-item-icon"></i>
+                    <span>${note.title}</span>
+                </div>
+            `).join('');
+            
+            // Add click events to note items
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    openNote(item.dataset.id);
+                });
+            });
+            
+            // Set active note
+            if (state.currentNoteId) {
+                const activeItem = document.querySelector(`.sidebar-item[data-id="${state.currentNoteId}"]`);
+                if (activeItem) {
+                    activeItem.classList.add('active');
+                }
+            }
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            elements.toast.textContent = message;
+            elements.toast.classList.add('show');
+            
+            setTimeout(() => {
+                elements.toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
